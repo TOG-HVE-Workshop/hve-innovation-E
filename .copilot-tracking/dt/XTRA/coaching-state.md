@@ -44,6 +44,9 @@ artifacts:
   - path: ".copilot-tracking/ux-artifacts/xtra/license-persona-mapping/map-journey.md"
     method: 1
     type: "journey-map"
+  - path: ".copilot-tracking/dt/XTRA/experience-draft.md"
+    method: 1
+    type: "experience-draft-rai-screening"
 
 canonical_deck:
   snapshots: []

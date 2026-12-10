@@ -46,6 +46,10 @@ records stage-specific evidence and validation priorities.
   answers PA-01 to PA-15. They are recorded with the gaps that remain open in the
   [persona-mapping experience draft](../../ux-artifacts/xtra/license-persona-mapping/map-journey.md).
 
+* Proposed, 2026-12-10: The [experience draft](experience-draft.md) plans the
+  flow and screens it for responsible AI harms, requirements, and mitigations.
+  Pending human review.
+
 ## Sketches
 
 The `screens` folder is reserved for lo-fi sketches or annotated mockups.
