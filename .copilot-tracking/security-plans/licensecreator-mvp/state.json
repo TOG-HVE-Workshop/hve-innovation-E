@@ -1,0 +1,137 @@
+﻿{
+    "projectSlug":  "licensecreator-mvp",
+    "securityPlanFile":  ".copilot-tracking/security-plans/licensecreator-mvp/security-plan.md",
+    "currentPhase":  1,
+    "entryMode":  "from-prd",
+    "disclaimerShownAt":  "2026-12-10T08:48:30Z",
+    "noticeLog":  [
+                      {
+                          "noticeType":  "session-start-disclaimer",
+                          "shownAt":  "2026-12-10T08:48:30Z",
+                          "source":  "disclaimer-language: Security Planning",
+                          "details":  {
+
+                                      }
+                      },
+                      {
+                          "noticeType":  "framework-attribution",
+                          "shownAt":  "2026-12-10T08:48:30Z",
+                          "source":  "security-planner.agent.md",
+                          "details":  {
+                                          "text":  "OWASP ASVS • OWASP Top 10 • NIST SSDF"
+                                      }
+                      }
+                  ],
+    "phaseGates":  {
+                       "phase1":  {
+                                      "confirmedAt":  null,
+                                      "gate":  "hard"
+                                  },
+                       "phase2":  {
+                                      "gate":  "summary-and-advance"
+                                  },
+                       "phase3":  {
+                                      "gate":  "summary-and-advance"
+                                  },
+                       "phase4":  {
+                                      "confirmedAt":  null,
+                                      "gate":  "hard"
+                                  },
+                       "phase5":  {
+                                      "gate":  "summary-and-advance"
+                                  },
+                       "phase6":  {
+                                      "confirmedAt":  null,
+                                      "gate":  "hard"
+                                  }
+                   },
+    "bucketsCompleted":  [
+
+                         ],
+    "standardsMapped":  [
+
+                        ],
+    "riskSurfaceStarted":  false,
+    "handoffGenerated":  {
+                             "ado":  false,
+                             "github":  false
+                         },
+    "context":  {
+                    "techStack":  [
+                                      "Python (local engine, uv)",
+                                      "SharePoint Online restricted library",
+                                      "Microsoft 365 Copilot declarative agent (Agents Toolkit)",
+                                      "Entra ID groups",
+                                      "Purview sensitivity labels and retention",
+                                      "Excel workbook"
+                                  ],
+                    "deploymentModel":  "hybrid: local analyst workstation + Microsoft 365 SaaS tenant; no Azure",
+                    "dataClassification":  "confidential personal data (names, UPNs, usage, license assignments) in evidence location; pseudonymized cards in M365",
+                    "complianceTargets":  [
+                                              "Session evidence boundary",
+                                              "PA-08 restricted storage",
+                                              "PA-07 WCAG 2.2 AA (non-security)",
+                                              "Agent Store validation guidelines (provisional)"
+                                          ]
+                },
+    "referencesProcessed":  [
+                                {
+                                    "status":  "processed",
+                                    "filePath":  ".copilot-tracking/plans/2026-12-10/licensecreator-mvp-architecture-design.md",
+                                    "processedInPhase":  1,
+                                    "type":  "security-plan",
+                                    "sourceDescription":  "Architecture design plan (solution draft)"
+                                },
+                                {
+                                    "status":  "processed",
+                                    "filePath":  ".copilot-tracking/plans/2026-12-10/licensecreator-mvp-plan.md",
+                                    "processedInPhase":  1,
+                                    "type":  "security-plan",
+                                    "sourceDescription":  "Implementation plan P01-P06"
+                                },
+                                {
+                                    "status":  "processed",
+                                    "filePath":  ".copilot-tracking/prd-sessions/licensecreator.md",
+                                    "processedInPhase":  1,
+                                    "type":  "prd",
+                                    "sourceDescription":  "PRD-LICENSECREATOR-001 (draft)"
+                                },
+                                {
+                                    "status":  "processed",
+                                    "filePath":  ".copilot-tracking/research/2026-12-10/LicenseCreator-session-context.md",
+                                    "processedInPhase":  1,
+                                    "type":  "standard",
+                                    "sourceDescription":  "Session context and evidence boundary"
+                                },
+                                {
+                                    "status":  "processed",
+                                    "filePath":  ".copilot-tracking/reviews/architecture/2026-12-10/licensecreator-mvp-architecture-review.md",
+                                    "processedInPhase":  1,
+                                    "type":  "security-plan",
+                                    "sourceDescription":  "Architecture review record"
+                                }
+                            ],
+    "nextActions":  [
+                        "Confirm Phase 1 scope and bucket list (hard gate)",
+                        "Confirm security-plans output root (not listed in session context)",
+                        "Recommend RAI Planner after security planning (from-security-plan)"
+                    ],
+    "userPreferences":  {
+                            "autonomyTier":  "partial",
+                            "diagramStyle":  "mermaid",
+                            "includeOptionalArtifacts":  {
+                                                             "artifactSigning":  false
+                                                         }
+                        },
+    "raiEnabled":  true,
+    "raiScope":  "delegated",
+    "raiTier":  "standard",
+    "raiRecommendationShown":  false,
+    "raiPlannerDispatched":  false,
+    "aiComponents":  [
+                         "llm-agent (M365 Copilot declarative agent)",
+                         "rag-retrieval (SharePoint knowledge source)"
+                     ],
+    "signingRequested":  false,
+    "signingManifestPath":  null
+}
