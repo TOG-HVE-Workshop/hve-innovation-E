@@ -47,7 +47,7 @@ records stage-specific evidence and validation priorities.
   [persona-mapping experience draft](../../ux-artifacts/xtra/license-persona-mapping/map-journey.md).
 
 * Proposed, 2026-12-10: The [experience draft](experience-draft.md) plans the
-  flow and screens it for responsible AI harms, requirements, and mitigations.
+  flow and screens it for responsible AI and accessibility requirements.
   Pending human review.
 
 ## Sketches
