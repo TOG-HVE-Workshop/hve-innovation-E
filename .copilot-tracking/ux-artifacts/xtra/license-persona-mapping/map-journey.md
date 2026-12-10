@@ -6,7 +6,7 @@
 * Project: xtra
 * Subject: License persona mapping
 * Mode: map-journey
-* Status: partial (proposed journey; no user behavior observed). Revision 2 adds Copilot, Teams, and Outlook experience fit and validation research; pending human review.
+* Status: partial (proposed journey; no user behavior observed). Revision 2 adds Copilot, Teams, and Outlook experience fit and validation research. Revision 3 records proposed answers to 15 unresolved items. Revision 4 records owner validation of those answers, as reported by the practitioner. All revisions are pending qualified human review of this artifact.
 * Date: 2026-12-10
 * Evidence type: Desk review of workshop session context, client context, research, and public Microsoft documentation; no interviews or observation
 * Sources:
@@ -17,6 +17,7 @@
   * PRD: `.copilot-tracking/prd-sessions/licensecreator.md` (FR-007, FR-008, FR-017, FR-018, A-001, OQ-001 to OQ-012)
   * LC: `.copilot-tracking/research/2026-12-10/licensecreator-lean-canvas-research.md` (C3 to C10, W1, W3)
   * ML1: Microsoft Learn, [What is Microsoft Copilot?](https://learn.microsoft.com/copilot/plan/copilot-overview), retrieved 2026-12-10 (paraphrased; feature and licensing details change and must be re-verified)
+  * PA: Answers PA-01 to PA-15 supplied by the workshop practitioner on 2026-12-10. The practitioner reported owner validation the same day. The validation record (owners and dates) is not attached and should be kept in an approved location.
 * Data handling: Aggregates only. No names, UPNs, department rosters, per-user rows, or costs are reproduced, per the SC evidence boundary. Protected source files are referenced by path, not copied.
 
 ## Observed
@@ -63,6 +64,15 @@ These claims come from the client context or from the research agent's analysis 
 
 ## Unresolved
 
+* Owner-validated answers PA-01 to PA-15 (see Resolutions) now decide the items listed below. They remain here for traceability. Only the following gaps stay open:
+  * PA-01: Persona thresholds and the boundary between Standard and Advanced Knowledge Worker are undefined. The mapping from the CC 6C cohorts to the five personas or secondary tags is also undefined.
+  * PA-03: The formal frontline eligibility test from Microsoft Product Terms is still not cited.
+  * PA-04: Data-owner approval is needed before Entra ID and device inventory enter the evidence boundary.
+  * PA-05: The offboarding process and HR leave policy are not supplied.
+  * PA-09: Removing evidence from history and adding a `.copilot-tracking/` gitignore rule are pending owner actions.
+  * PA-14: Pilot target values are not set, and cost effectiveness requires a verified price book.
+* Items decided by PA-01 to PA-15:
+
 * Approved persona definitions and thresholds (PRD OQ-010). Owner: analyst and reviewers. This blocks a stable persona list.
 * Precedence when a user fits several personas, such as sensitive data plus browser-first. Owner: analyst with security. No source defines it.
 * Formal frontline eligibility test from Microsoft Product Terms (RS R2, PRD OQ-001). Owner: licensing owner.
@@ -91,7 +101,7 @@ These claims come from the client context or from the research agent's analysis 
 |-------|--------------|-----------------------|-------------|---------------|------------------|
 | 1. Review requirement profile | Read each user's usage signals, requirement flags, lifecycle status, and client notes with evidence tags | Unknown. Assumed: "Which signal can I trust?" | Signals conflict or are missing; blank is not zero | Make evidence type and data-quality flags visible beside each signal | Reported: CC 6A, 6B; RS FC4, FC8. Thought assumed |
 | 2. Handle lifecycle exceptions first | Set aside users on leave, departed users, and dormant users before persona scoring | Unknown | Inactivity looks like low need; a deleted account shows later activity | Route lifecycle cases to reclaim-review before persona assignment | Reported: RS G2, FC1, FC2; CC 5 |
-| 3. Assign primary persona | Choose the primary persona that best explains the user's needs | Unknown. Assumed: "Which persona wins when several apply?" | Segments overlap; definitions are unapproved and precedence is undefined | Agree on persona definitions and precedence before mapping | Reported: CC 6C; RS Finding 8. Precedence unresolved |
+| 3. Assign primary persona | Choose the primary persona that best explains the user's needs | Unknown. Assumed: "Which persona wins when several apply?" | Segments overlap; definitions are unapproved and precedence is undefined | Agree on persona definitions and precedence before mapping; decided by PA-01 and PA-02 | Reported: CC 6C; RS Finding 8; PA-01, PA-02 (owner-validated). Thresholds still open |
 | 4. Add secondary tags | Add tags for needs the primary persona misses, such as large mailbox, Teams Phone, specialist add-ons, sensitive data, or Copilot readiness candidate | Unknown | Usage cannot reveal security or compliance need; add-on usage may be missing from reports; Copilot engagement proxy is weak (LC C6, C10) | Require flags or owner confirmation for security tags; treat Copilot readiness as a validation tag, not a license decision | Reported: CC 5, 6E; RS G5, G6; PRD FR-017 |
 | 5. Check persona against individual rules | Confirm that the persona does not imply an invalid plan, considering mailbox caps, desktop needs, shared mailboxes, and PIM | Unknown | A persona can suggest an invalid plan, such as F3 at its mailbox cap or apps-only access for a shared-mailbox user | Show rule conflicts during persona assignment, not only during license selection | Reported: CC 6C; RS R1, R3, R4, FC5, FC6 |
 | 6. Flag uncertainty and questions | Lower confidence and add a validation question when evidence conflicts or comes only from the client | Unknown | Uncertainty can disappear inside a group label | Carry confidence and open questions with the persona into review batches | Reported: CC 2, 9; RS G4 |
@@ -203,12 +213,54 @@ The sponsor sets thresholds before the study (see Unresolved). Success is eviden
 * Observed: reviewers can approve, defer, or decline each candidate with stated reasons and fewer open questions.
 * Benefits remain unconfirmed if evidence shows only activity. Activity is not ROI (CC 3).
 
+## Resolutions
+
+> [!IMPORTANT]
+> Added in revision 3 and updated in revision 4 (2026-12-10). The practitioner reported that the named owners validated these answers. They are `Reported` decisions, not observed evidence. The gap column records what each decision leaves open; those gaps are listed under Unresolved. This artifact remains pending qualified human review.
+
+### Persona mapping and licensing
+
+| ID | Item | Validated answer (summary) | Remaining gap or conflict | Owner | Status |
+|----|------|---------------------------|---------------------------|-------|--------|
+| PA-01 | Persona definitions and thresholds (OQ-010) | Five personas: Frontline Worker, Browser-Based Worker, Standard Knowledge Worker, Advanced Knowledge Worker, and Executive/Sensitive Data Worker. Classify by role, department, app usage, device needs, and data sensitivity | No thresholds are defined. The Standard and Advanced boundary is undefined. CC 6C lists about 11 cohorts; privileged IT, Teams-intensive, no-Teams, specialist add-ons, and large mailbox need an assigned primary persona or secondary tag. Executive and sensitive-data segments differ (RS Finding 8) | Analyst, reviewers | Owner-validated |
+| PA-02 | Precedence across personas | Security requirements first, app and device requirements second, cost third; sensitive-data users keep security controls | Lifecycle exceptions should still be handled before scoring (RS G2, stage 2). Eligibility and capacity rules (RS R1 to R9) also precede cost, consistent with CC 5 | Analyst, security | Owner-validated |
+| PA-03 | Frontline eligibility test (OQ-001) | Recommend F-series only for users who meet Microsoft's applicable eligibility; others go to Business or Enterprise evaluation | The formal test from Microsoft Product Terms is still not cited (RS R2). The proposal restates the rule but does not supply the test | Licensing owner | Owner-validated; formal test still open |
+| PA-04 | Source of truth for note-versus-report conflicts (OQ-012) | Use Entra ID and device inventory for technical facts, usage reports for activity, and validated business-owner input for job requirements; flag conflicts for manual review | Entra ID and device inventory are not in the approved evidence (SC). Adding them changes the evidence boundary and needs data-owner approval | IT, data owner | Owner-validated |
+| PA-05 | Lifecycle policy (OQ-004) | Departed users follow approved offboarding; users on extended leave are reassessed under HR, retention, and legal policy | The offboarding process and HR policy are not supplied; reclaim-review questions cannot be finalized | HR, legal | Owner-validated |
+
+### Collaboration, accessibility, and data governance
+
+| ID | Item | Validated answer (summary) | Remaining gap or conflict | Owner | Status |
+|----|------|---------------------------|---------------------------|-------|--------|
+| PA-06 | Teams retention for Zoom users (OQ-006) | Keep Teams where meetings, collaboration, or Microsoft 365 integrations need it; Zoom use alone does not remove Teams | Consistent with RS FC3. Business owners must define the requirement in each case | Business owners | Owner-validated |
+| PA-07 | Accessibility standard for the workbook (OQ-008) | Target WCAG 2.2 Level AA where applicable | Conformance criteria, checks, and verification belong to the `accessibility` capability; this draft does not restate them. Replaces PRD assumption A-005 if approved | Sponsor; route to `accessibility` | Owner-validated |
+| PA-08 | Storage for identifiable outputs (OQ-011) | Restricted SharePoint location with role-based access, sensitivity labels, and retention | PoC is local (PRD NFR-008), so publishing to SharePoint is a new handling step. Copilot surfaces content users can access (RS W13), so access scope matters for PA-13 | Data owner, security | Owner-validated |
+| PA-09 | Evidence committed to version control (RS D6, C27) | Remove identifiable data from the repository and reachable history, assess exposure, move evidence to approved storage, and keep only sanitized test data | History rewriting and force-push are owner actions outside this artifact. The session context also notes that `.copilot-tracking/` is not gitignored | Repository owner, data owner | Owner-validated; action pending |
+
+### Copilot licensing and readiness
+
+| ID | Item | Validated answer (summary) | Remaining gap or conflict | Owner | Status |
+|----|------|---------------------------|---------------------------|-------|--------|
+| PA-10 | Copilot tier per user (ML1, G10) | Copilot Chat as baseline; paid Microsoft 365 Copilot for validated needs for work-data grounding and supported app experiences; confirm SKU entitlements before assignment | "Validated need" requires the research in Proposed Validation Research | Licensing owner | Owner-validated |
+| PA-11 | Holder usage in Teams or Outlook | Compare Copilot activity reports with assignments and app usage; low-evidence users become "requires validation," not inactive | Consistent with CC 5 (do not drop an assigned Copilot license silently). Activity reports are not yet exported | IT | Owner-validated |
+| PA-12 | Zoom-to-Teams migration (OQ-006) | Treat migration as a business decision; prioritize Teams Copilot features for users whose current or planned work depends on Teams | Duplicates PA-06 for OQ-006; resolve both together | Business owners | Owner-validated |
+| PA-13 | Oversharing remediation | Require security-readiness validation before expanding Copilot; review SharePoint permissions, external sharing, sensitivity labels, and access controls | Must also cover the PA-08 output location | Security | Owner-validated |
+| PA-14 | Copilot pilot success targets | Sponsor approves measurable targets for adoption, productivity, satisfaction, and cost effectiveness before the pilot | Categories are named, but no target values exist. Cost effectiveness requires a verified price book (PRD DD-006). Activity is not ROI (CC 3) | Sponsor | Owner-validated; target values open |
+
+### LicenseCreator review workflow
+
+| ID | Item | Validated answer (summary) | Remaining gap or conflict | Owner | Status |
+|----|------|---------------------------|---------------------------|-------|--------|
+| PA-15 | Review batches through Teams or Outlook (FR-019) | Use Excel workbook exports first; consider Teams notifications later after integration requirements, ownership, and security controls are approved | Consistent with PRD FR-019 and DD-005 | Product owner | Owner-validated |
+
 ## Revision Log
 
 | Revision | Date | Change | Review status |
 |----------|------|--------|---------------|
 | 1 | 2026-12-10 | Created persona-mapping journey, experience outline, and pain points | Pending human review |
 | 2 | 2026-12-10 | Added Copilot, Teams, and Outlook evidence to evidence sections; added Copilot readiness tag to stage 4; added experience-fit and validation-research sections | Pending human review |
+| 3 | 2026-12-10 | Recorded practitioner-proposed answers PA-01 to PA-15 with remaining gaps, owners, and proposed status; referenced PA-01 and PA-02 in stage 3 | Superseded by revision 4 |
+| 4 | 2026-12-10 | Marked PA-01 to PA-15 owner-validated per practitioner report; moved remaining gaps to Unresolved | Pending human review; validation record not attached |
 
 ## Human Review
 

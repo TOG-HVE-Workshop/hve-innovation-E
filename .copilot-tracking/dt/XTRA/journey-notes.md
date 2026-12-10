@@ -41,7 +41,10 @@ records stage-specific evidence and validation priorities.
 * Open question: Who is authorized to approve changes and resolve exceptions
   (PRD OQ-005)?
 * Open question: Which accessibility standard and approved output location apply
-  (PRD OQ-008 and OQ-011)?
+  (PRD OQ-008 and OQ-011)? Decided by owner-validated PA-07 and PA-08.
+* Reported, 2026-12-10: The practitioner reported owner validation of
+  answers PA-01 to PA-15. They are recorded with the gaps that remain open in the
+  [persona-mapping experience draft](../../ux-artifacts/xtra/license-persona-mapping/map-journey.md).
 
 ## Sketches
 
