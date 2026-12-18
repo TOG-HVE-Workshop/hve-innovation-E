@@ -18,7 +18,7 @@
 * Planning result: Complete and ready for implementation.
   * The user answered decisions D1 to D5.
   * The standard critique returned Revise with 18 findings, and every finding is resolved in this revision.
-  * Six phases cover guardrails, the engine, the evidence pack and permission model, the agent, evaluation gates, and distribution readiness.
+  * Seven phases cover the UX prototype, guardrails, the engine, the evidence pack and permission model, the agent, evaluation gates, and distribution readiness.
   * Each task's `Requirements:` block holds its checkable acceptance conditions.
 * Confidence and uncertainty:
   * High for the assessment logic, which PRD-LICENSECREATOR-001 FR-001 to FR-014, FR-018 to FR-021, and rules R1 to R9 support.
@@ -44,6 +44,9 @@ flowchart LR
     accDescr: The engine reads sample exports and a dated catalog and feeds an evidence pack; the pack is published to a restricted SharePoint library that the Review Assistant agent retrieves from when a reviewer asks; evals check the engine and agent, and readiness assessments describe the agent's distribution.
     reviewer["Client reviewer"]
     exports["Sample usage exports and user list"]
+    prototype["`**<code>UX prototype</code>**
+    J2 reviewer flow with mock decisions
+    new · P00`"]
     library["`**Restricted SharePoint library**
     holds cards per batch, permission-trimmed
     new · P03, P05, P06`"]
@@ -70,6 +73,7 @@ flowchart LR
         provisional pilot and store gaps
         new · P06`"]
     end
+    prototype -.->|validates first pass| reviewer
     reviewer -->|asks| agent
     agent -->|retrieves from| library
     pack -->|publishes to| library
@@ -84,6 +88,45 @@ flowchart LR
 ```
 
 Key: arrows point from a part to what it uses; dotted arrows, tests and docs; dashed border, new; each tag names the phases that make the change.
+
+<!-- rpi:phase id=P00 -->
+### [x] P00: First-pass UX prototype
+
+Goals:
+* Validate one J2 reviewer flow with synthetic users and mock responses before production integrations or technology choices are finalized.
+
+Dependencies:
+* Approved workshop context and the J2 reviewer journey
+
+Changes in the map: adds the `prototype` and keeps it outside the engine and SharePoint implementation paths.
+
+<!-- rpi:task id=P00-T01 -->
+#### [x] P00-T01: Build the reviewer decision prototype
+
+Goals:
+* A reviewer can enter a batch, inspect a user recommendation and evidence, record confirm/reject/needs-info, and see success, cancel, or error states.
+
+Requirements:
+* Use one first-pass J2 flow: batch list, recommendation detail, review decision, confirmation, and return.
+* Show primary navigation and actions, including input, validation, success, cancel, error, lookup, review, and confirmation states.
+* Use synthetic data and mock responses only.
+* Do not include live tenant authentication, authorization guarantees, production data, pricing, AI, performance, security, regulatory, billing, activation, deployment, or publishing claims.
+* Separate prototype UX acceptance criteria from integration criteria.
+* Target keyboard reachability, visible focus, text labels, non-color status, plain language, 200% text reflow, and a clear success announcement.
+
+Details:
+* Place the prototype outside `.copilot-tracking/` under `src/licensecreator/prototype/`.
+* Use static HTML, CSS, and JavaScript unless the approved MVP requires a framework change; this prototype does not finalize technology.
+* Record design notes and review evidence under `.copilot-tracking/ux-artifacts/license-assessment/`.
+* Keep all identities synthetic and remove real UPNs, names, departments, prices, and catalog claims from the prototype.
+
+References:
+* [.copilot-tracking/research/workshop-input/m365-usage-reports/Download HVE_M365_Licensing_Assessment_Context.md](../../research/workshop-input/m365-usage-reports/Download%20HVE_M365_Licensing_Assessment_Context.md): J2 flow and acceptance criteria
+* [.copilot-tracking/prd-sessions/licensecreator.md](../../prd-sessions/licensecreator.md): J2 and FR-018
+* [.copilot-tracking/dt/XTRA/experience-draft.md](../../dt/XTRA/experience-draft.md): review flow and accessibility needs
+
+Dependencies:
+* None; standalone proof of concept
 
 A reviewer asks the Review Assistant `agent` (P04) why a user got a recommendation. The agent retrieves only the cards that reviewer can access in the restricted SharePoint library. P03 designs the library, P05 creates a synthetic sandbox copy, and P06 assesses the pilot copy. The cards come from the `pack` renderer (P03), which the deterministic `engine` (P02) feeds after applying the dated `catalog` (P01) to the sample exports. The `evals` (P05) check both the engine and the agent, and the readiness assessments (P06) describe how the agent could be distributed.
 

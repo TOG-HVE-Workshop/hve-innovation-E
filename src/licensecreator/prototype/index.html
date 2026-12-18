@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>License review prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">LicenseCreator prototype</p>
+      <h1>User license review</h1>
+    </div>
+    <button id="mock-error-button" class="button button-secondary" type="button">Simulate save error</button>
+  </header>
+
+  <nav class="step-nav" aria-label="Review flow progress">
+    <ol>
+      <li aria-current="step"><span>1</span> Choose batch</li>
+      <li><span>2</span> Review user</li>
+      <li><span>3</span> Record decision</li>
+    </ol>
+  </nav>
+
+  <main id="main" class="layout" tabindex="-1">
+    <aside class="batch-panel" aria-labelledby="batch-heading">
+      <h2 id="batch-heading">Review batch</h2>
+      <label for="batch-filter">Find a user</label>
+      <input id="batch-filter" type="search" autocomplete="off" placeholder="Try “desktop” or “SYN-001”">
+      <div id="batch-summary" class="batch-summary" aria-live="polite"></div>
+      <ul id="batch-list" class="batch-list"></ul>
+    </aside>
+
+    <section class="review-panel" aria-labelledby="recommendation-heading">
+      <div id="empty-state" class="empty-state">
+        <h2 id="recommendation-heading">Select a user</h2>
+        <p>Choose a synthetic sample from the review batch to inspect the recommendation.</p>
+      </div>
+
+      <article id="recommendation" hidden>
+        <div class="review-heading">
+          <div>
+            <p id="sample-key" class="eyebrow"></p>
+            <h2>Recommendation</h2>
+          </div>
+          <span id="confidence" class="status status-neutral"></span>
+        </div>
+
+        <dl class="license-comparison">
+          <div>
+            <dt>Current</dt>
+            <dd id="current-license"></dd>
+          </div>
+          <div>
+            <dt>Proposed</dt>
+            <dd id="proposed-license"></dd>
+          </div>
+          <div>
+            <dt>Change</dt>
+            <dd id="change-type"></dd>
+          </div>
+        </dl>
+
+        <section aria-labelledby="why-heading">
+          <h3 id="why-heading">Why this recommendation</h3>
+          <p id="why-text"></p>
+        </section>
+
+        <section aria-labelledby="evidence-heading">
+          <h3 id="evidence-heading">Evidence</h3>
+          <ul id="evidence-list" class="evidence-list"></ul>
+        </section>
+
+        <section aria-labelledby="questions-heading">
+          <h3 id="questions-heading">Validation questions</h3>
+          <ul id="questions-list" class="question-list"></ul>
+        </section>
+
+        <p class="notice"><strong>Recommendation only.</strong> A named human approves every change.</p>
+
+        <form id="decision-form" novalidate>
+          <fieldset>
+            <legend>Record a review decision</legend>
+            <div class="decision-options">
+              <label><input type="radio" name="decision" value="Confirm"> Confirm</label>
+              <label><input type="radio" name="decision" value="Reject"> Reject</label>
+              <label><input type="radio" name="decision" value="Needs info"> Needs info</label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="decision-note">Decision note <span id="note-required"></span></label>
+            <textarea id="decision-note" rows="4"></textarea>
+            <p id="decision-help" class="field-help">Explain the reason when rejecting or requesting information.</p>
+          </div>
+
+          <div id="form-error" class="alert alert-error" role="alert" hidden></div>
+          <div class="form-actions">
+            <button id="cancel-button" class="button button-secondary" type="button">Cancel</button>
+            <button class="button button-primary" type="submit">Save decision</button>
+          </div>
+        </form>
+
+        <div id="save-success" class="alert alert-success" role="status" hidden>
+          <strong>Decision saved in this prototype.</strong>
+          <p>No external system or tenant was changed.</p>
+          <button id="return-button" class="button button-secondary" type="button">Return to batch</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div id="cancel-dialog" class="dialog-backdrop" hidden>
+    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="cancel-title" aria-describedby="cancel-description">
+      <h2 id="cancel-title">Cancel this review?</h2>
+      <p id="cancel-description">The unsaved decision note will be cleared.</p>
+      <div class="form-actions">
+        <button id="keep-reviewing" class="button button-secondary" type="button">Keep reviewing</button>
+        <button id="confirm-cancel" class="button button-danger" type="button">Cancel review</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
