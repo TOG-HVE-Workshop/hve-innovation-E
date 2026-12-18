@@ -5,7 +5,8 @@ Status: DRAFT for human review. These are architecture notes only: nothing is im
 
 - [ ] Reviewed and validated by a qualified human reviewer
 
-* Date: 2026-12-10
+* Created: 2026-12-10
+* Updated: 2026-12-18
 * Aligned to: [licensecreator-mvp-plan.md](licensecreator-mvp-plan.md), phases P01 to P06
 * Review record: [licensecreator-mvp-architecture-review.md](../../reviews/architecture/2026-12-10/licensecreator-mvp-architecture-review.md)
 * Architecture diagram with trust boundaries: [licensecreator-mvp-architecture-diagram.md](licensecreator-mvp-architecture-diagram.md)
@@ -149,18 +150,29 @@ Trade-off: pay-as-you-go suits a small, short pilot with a few reviewers, while 
 
 ## Publication Needs: Agent Store and Marketplace
 
-All statements are provisional and need re-verification at P06. They do not claim eligibility.
+The Marketplace and Agent Store are possible future distribution channels, not MVP targets. This section records only the product boundary and integration assumptions needed for solution review. It does not assess eligibility or readiness. The current Microsoft guidance, Partner Center state, and tenant feasibility remain unverified and must be checked during [P06-T02](licensecreator-mvp-plan.md).
 
-| Need | Internal pilot (target, D3) | Microsoft 365 Copilot Agent Store (public) | Microsoft Marketplace (commercial) |
-|------|-----------------------------|---------------------------------------------|------------------------------------|
-| **Packaging** | Agents Toolkit app package (app manifest, declarative agent manifest, icons). Local validation passes. Library URL comes from configuration. | The same package plus store-ready metadata. [Assumption] The app manifest's developer fields (website, privacy, and terms URLs) must point to real, published pages. | The package is linked to a Partner Center offer. **[Open]** Offer type (for example SaaS with Microsoft 365 app integration) is unconfirmed. [Learn: SaaS offer, Microsoft 365 app integration] |
-| **Discoverability** | Admin-approved organization distribution. The agent appears in the organization's Agent Store for the assigned reviewers only. [Learn: Publish agents to your organization; Copilot Agent Store management] | A public listing with name, description, screenshots, and category. Discoverability depends on store review. | A Marketplace listing, plus the Agent Store linkage. |
-| **Supportability** | A named support owner and runbook: republishing the pack, rotating the catalog, recovering from indexing failure, and offboarding reviewers. Change control for instruction edits. | Support URL and contact, versioning, and a response commitment. [Assumption] Store validation tests the published behavior. | Publisher support obligations under the certification policies. [Learn: Certification policies 1140] |
-| **Integration expectations** | Single tenant, one library, no actions, and no external service. | **Gap:** the agent must work in any customer tenant, but the MVP is tied to one library populated from sample exports. | **Gap:** multi-tenant identity, customer data handling, data residency, and per-customer pack generation are all absent. |
-| **Disclosure and confirmation** | Answers are labeled AI-generated. There are no actions. | Validation guidelines include user disclosure and confirmation for action scenarios. The MVP has no actions, and future writes must be marked consequential. [Fact; Learn: Agent Store validation guidelines] | Same as the Agent Store. |
-| **Status** | Feasible pending approvals (R1 to R6 in the backlog plan) | Not ready (gaps S2 to S4) | Not ready. Commercial intent conflicts with D3 and the lean canvas (M5). |
+**Provisional Marketplace model:** use a SaaS offer with Microsoft 365 app integration as the working hypothesis for a future commercial product. This is not a confirmed product or commercial decision. The MVP has no hosted service or customer-deployed Azure infrastructure, so an Azure Managed Application is not the current assumption. The sponsor must confirm or replace this model before any publication planning.
 
-Architectural consequence: moving from internal to commercial would need either a **customer-run engine with a customer-owned library** (packaging the engine as a tool or service) or a **hosted multi-tenant service**. Both are major redesigns. **[Open]** This is a sponsor decision, not an MVP requirement.
+**Potential companion experience:** the read-only Review Assistant declarative agent could be a Microsoft 365 Copilot companion for reviewers. It is not a required MVP distribution deliverable, and its availability through the Agent Store is unverified.
+
+| Boundary or contract | MVP design and limit |
+|----------------------|----------------------|
+| **Product boundary** | LicenseCreator is the local deterministic assessment engine and pack/workbook generator. The potential Microsoft 365 companion is a separately installed, read-only agent in the customer's tenant. Marketplace and Agent Store are distribution channels, not runtime components. No hosted SaaS product is designed in this plan. |
+| **API and integration** | No API, Graph integration, MCP action, or external service connects the MVP components. The handoff is a human-approved pseudonymized evidence pack containing stable evidence IDs for citations. Any future service API, schema, versioning, and error contract remain undecided. |
+| **Identity** | The analyst uses the local environment. Entra ID authenticates reviewers to Microsoft 365 Copilot and SharePoint. The MVP defines no application or service identity. Identity, consent, and tenant-onboarding requirements for a future SaaS offer are unresolved. |
+| **Permissions** | SharePoint access controls and Entra groups scope reviewers to authorized batches; retrieval must respect those permissions. The isolation pattern, named batch owners, and SharePoint administration are unresolved. No permission boundary is claimed until P05 tests and required owner approvals pass. |
+| **Data** | Identifiable source exports and the pseudonymization key remain in the approved evidence location and local processing boundary. Only the approved pseudonymized pack may cross into the restricted SharePoint library. No raw exports, key map, or user identifiers are sent to the agent. The data schema, residency, retention, and tenant-isolation contract for a future commercial service are unresolved. |
+| **Deployment and support** | The MVP has no customer-deployed Azure resources, production tenant changes, or publication. A future commercial deployment, support owner, and operational responsibilities have not been selected. |
+
+| Assumption or unresolved decision | Owner | Route |
+|----------------------------------|-------|-------|
+| SaaS with Microsoft 365 app integration remains the preferred Marketplace working model; sponsor confirmation is required. | Sponsor | P06-T02 |
+| The Review Assistant may be a companion experience, subject to tenant policy and current Agent Store requirements. | Product owner, tenant admin | P06-T01, P06-T02 |
+| A commercial path needs a defined customer-tenant identity, API or file contract, permissions, isolation, data residency, and support boundary. | Sponsor, technical lead, security, tenant admin | Future product decision; assess only the gaps in P06-T02 |
+| The internal pilot remains the only target until the sponsor approves a scope change. | Sponsor | D3; P06-T01 |
+
+Offer validation, pricing and monetization, Partner Center configuration, package preparation, certification, and rollout are deferred to the [Partner Workshop Publishing Follow-Up](../../../docs/getting-started/partner-workshop-publishing.md). No publication or eligibility claim is made here.
 
 ## Microsoft IQ Assessment
 
@@ -192,7 +204,6 @@ Not designed here (DD-001). Likely changes at full-tenant scale:
 
 * A1: Agents Toolkit local validation runs without a tenant.
 * A2: SharePoint indexing delay for new files is short enough for a pilot runbook check.
-* A3: App manifest developer URLs are required for a public listing.
 * A4: The reviewers' tenant has Purview labeling.
 * A5: Copilot's platform protections against injection exist but are not relied on.
 
@@ -206,8 +217,10 @@ Not designed here (DD-001). Likely changes at full-tenant scale:
 | AQ4 | Where is the pseudonymization salt kept? | Data owner | P02-T01 |
 | AQ5 | Can the declarative agent disable web grounding? | Implementer | P04-T01 |
 | AQ6 | Does usage-based IQ or Copilot billing cover SharePoint grounding for this agent? | Licensing owner | Cost |
-| AQ7 | Is there commercial intent (Agent Store or Marketplace)? | Sponsor | P06-T02, the publication table |
+| AQ7 | Does the sponsor confirm SaaS with Microsoft 365 app integration as the provisional Marketplace model, or select a different model? | Sponsor | P06-T02 |
 | AQ8 | Is Purview labeling and retention licensing available in the tenant? | Security | P03-T02 |
+| AQ9 | What customer-tenant identity, API or file contract, permissions, isolation, and data-residency boundaries would a commercial product require? | Sponsor, technical lead, security, tenant admin | Future product decision; P06-T02 records only known gaps |
+| AQ10 | Can the Review Assistant be offered as a companion experience under current tenant policy and Agent Store guidance? | Product owner, tenant admin | P06-T01, P06-T02 |
 
 ## Sources
 
